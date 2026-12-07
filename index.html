@@ -137,10 +137,10 @@ function ask(text) {
   sendMessage();
 }
 
- async function sendMessage() {
+async function sendMessage() {
   const input = document.getElementById("question");
   const messages = document.getElementById("messages");
-  const text = input.value.trim();const text = input.value.trim();
+  const text = input.value.trim();
 
   if (!text) return;
 
@@ -177,26 +177,6 @@ function ask(text) {
     reply.textContent = "Connection error: " + error.message;
   }
 
-  messages.scrollTop = messages.scrollHeight;
-}sendMessage() {
-  const input = document.getElementById("question");
-  const messages = document.getElementById("messages");
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  const user = document.createElement("div");
-  user.className = "message user";
-  user.textContent = text;
-  messages.appendChild(user);
-
-  const reply = document.createElement("div");
-  reply.className = "message ai";
-  reply.textContent =
-    "Your message was received! NEXUS AI is currently running in preview mode. We'll connect a real AI model in our next development stage.";
-  messages.appendChild(reply);
-
-  input.value = "";
   messages.scrollTop = messages.scrollHeight;
 }
 </script>
