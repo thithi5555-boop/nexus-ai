@@ -137,7 +137,48 @@ function ask(text) {
   sendMessage();
 }
 
-function sendMessage() {
+ async function sendMessage() {
+  const input = document.getElementById("question");
+  const messages = document.getElementById("messages");
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  const user = document.createElement("div");
+  user.className = "message user";
+  user.textContent = text;
+  messages.appendChild(user);
+  input.value = "";
+
+  const reply = document.createElement("div");
+  reply.className = "message ai";
+  reply.textContent = "Thinking...";
+  messages.appendChild(reply);
+
+  messages.scrollTop = messages.scrollHeight;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message: text })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Request failed");
+    }
+
+    reply.textContent = data.reply || "No answer received.";
+  } catch (error) {
+    reply.textContent = "Connection error: " + error.message;
+  }
+
+  messages.scrollTop = messages.scrollHeight;
+}sendMessage() {
   const input = document.getElementById("question");
   const messages = document.getElementById("messages");
   const text = input.value.trim();
